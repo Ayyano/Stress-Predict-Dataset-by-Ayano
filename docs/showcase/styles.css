@@ -1,0 +1,27 @@
+:root {
+  --navy: #07111f; --teal: #2dd4bf; --blue: #60a5fa; --violet: #a78bfa; --warm: #faf6ef;
+  --muted: #9fb3c8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; background: radial-gradient(1100px 600px at 70% 20%, #0e2238, var(--navy) 65%);
+  color: var(--warm); font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  display: flex; flex-direction: column; align-items: center; text-align: center; padding: 2rem 1rem 1rem;
+}
+.badge {
+  display: inline-block; margin: 0; padding: .45rem 1rem; border: 1.5px solid var(--violet);
+  border-radius: 999px; color: var(--violet); font-weight: 800; letter-spacing: .12em; font-size: .8rem;
+}
+h1 { margin: .8rem 0 .3rem; font-size: clamp(1.9rem, 5vw, 3.2rem); line-height: 1.1; }
+h1 span { background: linear-gradient(90deg, var(--teal), var(--blue), var(--violet));
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tagline { margin: .2rem 0; color: var(--warm); font-size: 1.05rem; }
+.hint { margin: .2rem 0 1rem; color: var(--muted); font-size: .92rem; }
+#stage { width: min(1100px, 100%); height: min(58vh, 560px); border: 1.5px solid #1e3a5c;
+  border-radius: 24px; overflow: hidden; background: rgba(12, 27, 48, .55); touch-action: none; cursor: grab; }
+#stage:active { cursor: grabbing; }
+#stage canvas { display: block; }
+#fallback { max-width: 640px; color: var(--muted); border: 1.5px dashed var(--violet);
+  border-radius: 16px; padding: 1rem 1.2rem; }
+footer { color: var(--muted); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
