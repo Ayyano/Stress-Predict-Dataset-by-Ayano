@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stress-Predict Dataset by Ayano — 3D Showcase (synthetic data)</title>
+<meta name="description" content="Interactive Three.js particle ECG showcase for a synthetic, educational stress-prediction dataset. Not clinical data.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <p class="badge">SYNTHETIC DATA · EDUCATIONAL ONLY</p>
+  <h1>Stress-Predict Dataset <span>by Ayano</span></h1>
+  <p class="tagline">A particle ECG with orbiting signal nodes — HR · RR · EDA · TEMP · PSS · STAI.</p>
+  <p class="hint">Drag to orbit · Scroll to zoom · This page reads no data and makes no medical claims.</p>
+</header>
+<main id="stage" aria-label="Interactive 3D particle ECG visualization"></main>
+<p id="fallback" hidden>
+  The 3D showcase needs WebGL and the Three.js CDN module, which could not load here.
+  The README diagrams show the same signals — see the repository readme.
+</p>
+<footer>
+  <p>Muhammad Ayan Ali · @Ayyano · 600 synthetic participants · 17 columns · built to learn, not to diagnose.</p>
+</footer>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
