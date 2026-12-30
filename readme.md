@@ -1,9 +1,11 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/branding/hero-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/branding/hero-light.svg">
-  <img alt="Stress-Predict Dataset by Ayano — synthetic educational dataset, not clinical data" src="docs/assets/branding/hero-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="docs/assets/branding/hero-mobile-dark.svg?v=astonishing3">
+  <source media="(prefers-color-scheme: light) and (max-width: 640px)" srcset="docs/assets/branding/hero-mobile-light.svg?v=astonishing3">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/branding/hero-dark.svg?v=astonishing3">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/branding/hero-light.svg?v=astonishing3">
+  <img alt="Stress-Predict Dataset by Ayano — synthetic educational dataset, not clinical data" src="docs/assets/branding/hero-light.svg?v=astonishing3" width="100%">
 </picture>
 
 # Stress-Predict Dataset by Ayano
@@ -24,7 +26,7 @@
 > [!WARNING]
 > **Research and privacy notice:** The supplied datasets are **synthetic** and intended for education, prototyping, and pipeline testing. This is **not** the real Stress-Predict dataset, model output and generated reports are **not medical diagnoses** or clinically validated advice, and nothing here is a medical device. The desktop app can store manually entered assessment data locally; do not enter real patient information unless you have an appropriate, secured environment and authorization.
 
-<img alt="Animated ECG divider" src="docs/assets/decorations/divider.svg" width="100%">
+<img alt="Animated ECG divider" src="docs/assets/decorations/divider.svg?v=astonishing3" width="100%">
 
 ## Overview
 
@@ -36,6 +38,9 @@ The research workflow in [`finally.ipynb`](finally.ipynb) loads or creates a 600
 
 The notebook, datasets, and desktop app are **distinct deliverables**. The app's source tree is stored inside the ZIP; it is not installed as a root-level web service, and the app does not import the notebook as a Python module.
 
+
+<img alt="At a glance: synthetic cohort to wearable signals to baseline deltas to model comparison to labelled reports" src="docs/assets/diagrams/at-a-glance.svg?v=astonishing3" width="100%">
+
 ## What this is — and is not
 
 | ✅ This repository is | 🚫 This repository is not |
@@ -46,6 +51,8 @@ The notebook, datasets, and desktop app are **distinct deliverables**. The app's
 | A safe sandbox for prototyping wearable-ML workflows end to end | A substitute for representative, consented, clinically governed data |
 
 ## Deliverables at a glance
+
+<img alt="Three deliverables: synthetic dataset table, research notebook cells, NeuroPulse app window with demo gauge" src="docs/assets/diagrams/deliverables.svg?v=astonishing3" width="100%">
 
 | Deliverable | File | What it does |
 | --- | --- | --- |
@@ -79,11 +86,14 @@ The notebook, datasets, and desktop app are **distinct deliverables**. The app's
 
 ## Dataset
 
-<img alt="Dataset composition: 600 synthetic rows, 300 per label, 6 cohorts of 100, 17 columns, 0 real people" src="docs/assets/charts/dataset-composition.svg" width="100%">
+
+<img alt="Signals anatomy: synthetic participant with wearable watch, HR RR EDA TEMP cards with sparklines, PSS and STAI questionnaire scores" src="docs/assets/diagrams/signals-anatomy.svg?v=astonishing3" width="100%">
+
+<img alt="Dataset composition: 600 synthetic rows, 300 per label, 6 cohorts of 100, 17 columns, 0 real people" src="docs/assets/charts/dataset-composition.svg?v=astonishing3" width="100%">
 
 The processed CSV has **600 synthetic records, 17 columns, and 300 rows per label**. The generator creates six 100-row demographic cohorts. Class balance is by construction — it says nothing about real-world stress prevalence.
 
-<img alt="Dataset schema: the 17 columns grouped into identity, questionnaires, cardiac, respiration, EDA and thermal, label and time" src="docs/assets/diagrams/dataset-schema.svg" width="100%">
+<img alt="Dataset schema: the 17 columns grouped into identity, questionnaires, cardiac, respiration, EDA and thermal, label and time" src="docs/assets/diagrams/dataset-schema.svg?v=astonishing3" width="100%">
 
 | Group | Columns | Notes |
 | --- | --- | --- |
@@ -101,9 +111,9 @@ The separate raw-data ZIP contains `Raw_data/S001` through `Raw_data/S600`, with
 
 ## Architecture
 
-<img alt="System architecture: notebook pipeline from synthetic CSV through feature engineering to model comparison, plots, PDFs and Dash; packaged app from static frontend through FastAPI to SQLite and optional Electron" src="docs/assets/diagrams/architecture.svg" width="100%">
+<img alt="System architecture: notebook pipeline from synthetic CSV through feature engineering to model comparison, plots, PDFs and Dash; packaged app from static frontend through FastAPI to SQLite and optional Electron" src="docs/assets/diagrams/architecture.svg?v=astonishing3" width="100%">
 
-<img alt="Data flow: signals and questionnaires become baseline deltas, classifiers and reports in the notebook; the app flows from 14-step assessment through FastAPI and the model engine to SQLite and PDF" src="docs/assets/diagrams/data-flow.svg" width="100%">
+<img alt="Data flow: signals and questionnaires become baseline deltas, classifiers and reports in the notebook; the app flows from 14-step assessment through FastAPI and the model engine to SQLite and PDF" src="docs/assets/diagrams/data-flow.svg?v=astonishing3" width="100%">
 
 ```mermaid
 flowchart LR
@@ -205,12 +215,17 @@ npm start
 
 ## Notebook workflow and outputs
 
+<img alt="Notebook journey: load or generate, clean and audit, delta features, compare models, charts and PDF" src="docs/assets/diagrams/notebook-journey.svg?v=astonishing3" width="100%">
+
 The notebook is organized into data handling and preprocessing, split/cross-validation and ablation, model fitting/tuning and ensembles, visual evaluation, and PDF reporting. It includes a further multi-agent-style orchestration example and Dash dashboard code. The optional local Ollama calls target the configured Ollama endpoint; they are not required for the packaged app's FastAPI inference.
 
 The notebook evaluates synthetic data, so its metrics describe this generated sample and experimental pipeline only.
 
 <details>
 <summary><strong>Desktop app internals: frontend, backend, database, reports</strong></summary>
+
+
+<img alt="App journey: welcome, 14-step assessment, FastAPI brain, results dashboard, saved records and PDF" src="docs/assets/diagrams/app-journey.svg?v=astonishing3" width="100%">
 
 ### Frontend
 
@@ -452,7 +467,7 @@ No license file is included in this repository, so no license is granted by defa
 
 <div align="center">
 
-<img alt="Footer: built to learn — synthetic data, honest labels. Muhammad Ayan Ali, educational and prototyping only, not a medical device" src="docs/assets/decorations/footer.svg" width="100%">
+<img alt="Footer: built to learn — synthetic data, honest labels. Muhammad Ayan Ali, educational and prototyping only, not a medical device" src="docs/assets/decorations/footer.svg?v=astonishing3" width="100%">
 
 [⬆ Back to top](#stress-predict-dataset-by-ayano)
 

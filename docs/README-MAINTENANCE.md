@@ -41,3 +41,11 @@ The 3D showcase in `docs/showcase/` is hand-written (`index.html`, `styles.css`,
 - Check every relative path in `readme.md` exists, and every `#anchor` matches a heading.
 - View the rendered README in dark and light themes and at phone width; diagrams are 1200-wide viewBoxes with large type so they stay legible when shrunk.
 - If an asset is replaced at the same path, expect GitHub image caching — bump a `?v=` query on the reference if the fix must show immediately.
+
+## v2 illustrated asset set
+
+`tools/generate_readme_assets.py` also generates the illustrated section diagrams
+(`at-a-glance`, `deliverables`, `signals-anatomy`, `notebook-journey`, `app-journey`)
+alongside the hero, architecture, data-flow, schema, composition, divider and footer.
+README image URLs carry `?v=astonishing3`; bump that version whenever assets change
+so GitHub's image cache serves the new artwork.
